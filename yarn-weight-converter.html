@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 <title>Yarn Weight Conversion Chart &amp; Converter</title>
 <meta name="description" content="Convert yarn weights 0-7: lace to jumbo. Wraps per inch, hook and needle sizes, gauge and typical yards per 100 g — from the Craft Yarn Council standard.">
 <link rel="stylesheet" href="style.css">
@@ -10,7 +12,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <a class="site-name" href="index.html"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b4502a"/><g fill="none" stroke="#f7ead9" stroke-width="4" stroke-linecap="round"><path d="M6 22c8-5 16 4 24-1s16 4 28-1"/><path d="M4 32c8-5 16 4 24-1s18 4 28-1"/><path d="M6 42c8-5 16 4 24-1s16 4 28-1"/></g></svg><span>KnitYard</span></a>
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
@@ -21,6 +23,7 @@
   </div>
 </header>
 <main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><span class="crumb-current">Yarn Weight Converter</span></nav>
   <h1>Yarn Weight Conversion Chart &amp; Converter</h1>
   <p class="lead">Yarn weights run from 0 (Lace) to 7 (Jumbo) in the Craft Yarn Council standard. Pick a weight below, or enter wraps per inch to identify an unlabeled yarn.</p>
 
@@ -46,7 +49,7 @@
   </div>
 
   <h2>Full yarn weight chart (Craft Yarn Council 0–7)</h2>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>Weight</th><th>Also called</th><th>WPI</th><th>Knit gauge (sts / 4 in)</th><th>Needles</th><th>Crochet gauge (sc / 4 in)</th><th>Hooks</th><th>Typical yd / 100 g</th></tr>
     <tr><td>0 — Lace</td><td>Fingering, 10-count thread</td><td>30–40+</td><td>33–40</td><td>1.5–2.25 mm (US 000–1)</td><td>32–42 dc*</td><td>Steel 1.6–1.4 mm / 2.25 mm</td><td>600–1,000+</td></tr>
     <tr><td>1 — Super Fine</td><td>Sock, Fingering, Baby</td><td>14–30</td><td>27–32</td><td>2.25–3.25 mm (US 1–3)</td><td>21–32</td><td>2.25–3.5 mm (B-1 to E-4)</td><td>350–460</td></tr>
@@ -56,7 +59,7 @@
     <tr><td>5 — Bulky</td><td>Chunky, Craft, Rug</td><td>6–9</td><td>12–15</td><td>5.5–8 mm (US 9–11)</td><td>8–11</td><td>6.5–9 mm (K-10½ to M-13)</td><td>100–160</td></tr>
     <tr><td>6 — Super Bulky</td><td>Super Bulky, Roving</td><td>5–6</td><td>7–11</td><td>8–12.75 mm (US 11–17)</td><td>7–9</td><td>9–15 mm (M-13 to Q)</td><td>55–100</td></tr>
     <tr><td>7 — Jumbo</td><td>Jumbo, Roving</td><td>1–4</td><td>6 or fewer</td><td>12.75 mm+ (US 17+)</td><td>6 or fewer</td><td>15 mm+ (Q+)</td><td>Under 55</td></tr>
-  </table>
+  </table></div>
   <p style="font-size:0.9rem;color:#555;">*Lace-weight crochet gauge is measured in double crochet, not single crochet. Gauge is over 4 inches (10 cm) in stockinette for knitting and single crochet for crochet.</p>
 
   <div class="method">
@@ -73,8 +76,27 @@
   </ol>
 </main>
 <footer class="site-footer">
-  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
-  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">KnitYard</p>
+      <p>Free yarn calculators for knitters &amp; crocheters. The number first, the maths shown.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Tools</p>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn Calculator</a>
+      <a href="yarn-weight-converter.html">Yarn Weight Converter</a>
+      <a href="gauge-converter.html">Gauge Converter</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Size Chart</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Site</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+  <p class="footer-note">© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
 </footer>
 <script>
 var DATA = {

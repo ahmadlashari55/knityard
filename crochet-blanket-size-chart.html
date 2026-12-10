@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 <title>Crochet Blanket Size Chart — Baby to King</title>
 <meta name="description" content="Crochet blanket sizes from lovey to king in inches and centimetres, with yarn amounts for each size. No official standard — see how the common sizes compare.">
 <link rel="stylesheet" href="style.css">
@@ -10,7 +12,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <a class="site-name" href="index.html"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b4502a"/><g fill="none" stroke="#f7ead9" stroke-width="4" stroke-linecap="round"><path d="M6 22c8-5 16 4 24-1s16 4 28-1"/><path d="M4 32c8-5 16 4 24-1s18 4 28-1"/><path d="M6 42c8-5 16 4 24-1s16 4 28-1"/></g></svg><span>KnitYard</span></a>
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
@@ -21,11 +23,12 @@
   </div>
 </header>
 <main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><span class="crumb-current">Blanket Size Chart</span></nav>
   <h1>Crochet Blanket Size Chart</h1>
   <p class="lead">Every blanket size crocheters actually make, from a 12-inch lovey to a king bedspread — in inches and centimetres, with the yarn each size needs in worsted weight.</p>
 
   <h2>The size chart</h2>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>Blanket</th><th>Inches (W × L)</th><th>Centimetres</th><th>Best for</th></tr>
     <tr><td>Lovey</td><td>12 × 12</td><td>30 × 30</td><td>Newborn comfort blanket</td></tr>
     <tr><td>Baby</td><td>30 × 36</td><td>76 × 91</td><td>Stroller, car seat, tummy time</td></tr>
@@ -34,12 +37,12 @@
     <tr><td>Twin</td><td>68 × 86</td><td>173 × 218</td><td>Single bed</td></tr>
     <tr><td>Queen</td><td>86 × 94</td><td>218 × 239</td><td>Queen bed</td></tr>
     <tr><td>King</td><td>104 × 100+</td><td>264 × 254+</td><td>King bed</td></tr>
-  </table>
+  </table></div>
   <p style="font-size:0.95rem;color:#555;">Sizes from the Lion Brand blanket sizes guide. There is no official standard — the Craft Yarn Council publishes standards for yarn weights, hooks and body sizes, but not for blankets, so published charts differ by a few inches. The most common differences: throws are also listed as 50 × 60 in, baby blankets as 36 × 36 in, and queens as 90 × 100 in.</p>
 
   <h2>How much yarn does each size need?</h2>
   <p>Worsted weight yarn (Craft Yarn Council weight 4), buy amount including the 10% allowance. Single crochet uses about 21% more yarn than double crochet for the same size.</p>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>Blanket</th><th>Double crochet (yards)</th><th>Single crochet (yards)</th><th>Skeins (double crochet)*</th></tr>
     <tr><td>Lovey</td><td>109</td><td>132</td><td>1</td></tr>
     <tr><td>Baby</td><td>815</td><td>988</td><td>5</td></tr>
@@ -48,7 +51,7 @@
     <tr><td>Twin</td><td>4,413</td><td>5,352</td><td>24</td></tr>
     <tr><td>Queen</td><td>6,100</td><td>7,398</td><td>33</td></tr>
     <tr><td>King</td><td>7,848</td><td>9,518</td><td>42</td></tr>
-  </table>
+  </table></div>
   <p style="font-size:0.9rem;color:#555;">*At 190 yards per 100 g skein (the typical worsted midpoint). For other yarn weights or stitches, use the <a href="blanket-yarn-calculator.html">blanket yarn calculator</a> — it runs the same formula for any size, weight or stitch.</p>
 
   <h2>How the yardage is worked out</h2>
@@ -73,8 +76,27 @@
   <p>A single round of single crochet is covered by the 10% allowance. A deep decorative border adds 5–10% more — add one extra skein for a throw, two for a bed-size blanket.</p>
 </main>
 <footer class="site-footer">
-  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
-  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">KnitYard</p>
+      <p>Free yarn calculators for knitters &amp; crocheters. The number first, the maths shown.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Tools</p>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn Calculator</a>
+      <a href="yarn-weight-converter.html">Yarn Weight Converter</a>
+      <a href="gauge-converter.html">Gauge Converter</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Size Chart</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Site</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+  <p class="footer-note">© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
 </footer>
 </body>
 </html>

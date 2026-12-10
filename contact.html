@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 <title>Contact KnitYard</title>
 <meta name="description" content="Questions, corrections or a calculator request? Contact KnitYard here — every message is read by the person who built the site.">
 <link rel="stylesheet" href="style.css">
@@ -10,7 +12,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <a class="site-name" href="index.html"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b4502a"/><g fill="none" stroke="#f7ead9" stroke-width="4" stroke-linecap="round"><path d="M6 22c8-5 16 4 24-1s16 4 28-1"/><path d="M4 32c8-5 16 4 24-1s18 4 28-1"/><path d="M6 42c8-5 16 4 24-1s16 4 28-1"/></g></svg><span>KnitYard</span></a>
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
@@ -25,7 +27,7 @@
   <p class="lead">Found a wrong number, want a new calculator, or have a question about a result? Every message is read by the person who built this site.</p>
   <div class="tool-box">
     <p><strong>Email:</strong> <a href="mailto:ahmadrazalashari5@gmail.com">ahmadrazalashari5@gmail.com</a></p>
-    <p style="font-size:0.95rem;color:#555;">This is a placeholder address until the site moves to its own domain — please use the form below for now, or check back after launch.</p>
+    <p style="font-size:0.95rem;color:#555;">You can also email us directly at <a href="mailto:ahmadrazalashari5@gmail.com">ahmadrazalashari5@gmail.com</a> — or use the form below.</p>
     <label for="cname">Your name</label>
     <input type="text" id="cname" placeholder="Jane">
     <label for="cemail">Your email</label>
@@ -43,8 +45,27 @@
   </ul>
 </main>
 <footer class="site-footer">
-  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
-  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">KnitYard</p>
+      <p>Free yarn calculators for knitters &amp; crocheters. The number first, the maths shown.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Tools</p>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn Calculator</a>
+      <a href="yarn-weight-converter.html">Yarn Weight Converter</a>
+      <a href="gauge-converter.html">Gauge Converter</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Size Chart</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Site</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+  <p class="footer-note">© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
 </footer>
 <script>
 function sendMsg() {

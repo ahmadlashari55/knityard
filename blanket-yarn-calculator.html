@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 <title>How Much Yarn for a Blanket? Free Calculator</title>
 <meta name="description" content="Work out how much yarn a blanket needs in yards, metres and skeins. Pick a size, yarn weight and stitch — the maths is shown step by step.">
 <link rel="stylesheet" href="style.css">
@@ -10,7 +12,7 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <a class="site-name" href="index.html"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b4502a"/><g fill="none" stroke="#f7ead9" stroke-width="4" stroke-linecap="round"><path d="M6 22c8-5 16 4 24-1s16 4 28-1"/><path d="M4 32c8-5 16 4 24-1s18 4 28-1"/><path d="M6 42c8-5 16 4 24-1s16 4 28-1"/></g></svg><span>KnitYard</span></a>
     <nav class="main-nav">
       <a href="index.html">Home</a>
       <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
@@ -21,6 +23,7 @@
   </div>
 </header>
 <main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><span class="crumb-current">Blanket Yarn Calculator</span></nav>
   <h1>How Much Yarn for a Blanket?</h1>
   <p class="lead">Pick a blanket size, your yarn weight and your stitch. The calculator gives you the yards and metres to buy, and how many skeins that means — with a 10% allowance for tails, borders and mistakes already included.</p>
 
@@ -83,7 +86,7 @@
 
   <h2>Typical amounts at a glance</h2>
   <p>Worsted weight, double crochet, buy amount (10% buffer included):</p>
-  <table>
+  <div class="table-wrap"><table>
     <tr><th>Blanket</th><th>Size (in)</th><th>Yards</th><th>Metres</th><th>Skeins*</th></tr>
     <tr><td>Baby</td><td>30 × 36</td><td>815</td><td>745</td><td>5</td></tr>
     <tr><td>Crib</td><td>36 × 52</td><td>1,413</td><td>1,292</td><td>8</td></tr>
@@ -91,7 +94,7 @@
     <tr><td>Twin</td><td>68 × 86</td><td>4,413</td><td>4,035</td><td>24</td></tr>
     <tr><td>Queen</td><td>86 × 94</td><td>6,100</td><td>5,578</td><td>33</td></tr>
     <tr><td>King</td><td>104 × 100</td><td>7,848</td><td>7,176</td><td>42</td></tr>
-  </table>
+  </table></div>
   <p style="font-size:0.9rem;color:#555;">*At 190 yards per 100 g skein (the typical worsted midpoint). Single crochet needs about 21% more than double crochet; half double about 7% more. See the <a href="crochet-blanket-size-chart.html">full blanket size chart</a>.</p>
 
   <h2>Frequently asked questions</h2>
@@ -103,8 +106,27 @@
   <p>Divide the "yards to buy" by the yards printed on your skein and round up. Always buy from one dye lot, and keep one spare skein if the yarn is hand-dyed or likely to sell out.</p>
 </main>
 <footer class="site-footer">
-  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
-  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">KnitYard</p>
+      <p>Free yarn calculators for knitters &amp; crocheters. The number first, the maths shown.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Tools</p>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn Calculator</a>
+      <a href="yarn-weight-converter.html">Yarn Weight Converter</a>
+      <a href="gauge-converter.html">Gauge Converter</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Size Chart</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Site</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+  <p class="footer-note">© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
 </footer>
 <script>
 var RATES = { sc: 0.832, hdc: 0.731, dc: 0.686, knit: 0.28 };
