@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact KnitYard</title>
+<meta name="description" content="Questions, corrections or a calculator request? Contact KnitYard here — every message is read by the person who built the site.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
+      <a href="yarn-weight-converter.html">Yarn Weights</a>
+      <a href="gauge-converter.html">Gauge</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Sizes</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Contact KnitYard</h1>
+  <p class="lead">Found a wrong number, want a new calculator, or have a question about a result? Every message is read by the person who built this site.</p>
+  <div class="tool-box">
+    <p><strong>Email:</strong> <a href="mailto:ahmadrazalashari5@gmail.com">ahmadrazalashari5@gmail.com</a></p>
+    <p style="font-size:0.95rem;color:#555;">This is a placeholder address until the site moves to its own domain — please use the form below for now, or check back after launch.</p>
+    <label for="cname">Your name</label>
+    <input type="text" id="cname" placeholder="Jane">
+    <label for="cemail">Your email</label>
+    <input type="email" id="cemail" placeholder="jane@example.com">
+    <label for="cmsg">Message</label>
+    <textarea id="cmsg" placeholder="The blanket calculator gave me 13 skeins for a throw, but my pattern says 10 — which is right?"></textarea>
+    <p><button class="calc-btn" type="button" onclick="sendMsg()">Send message</button></p>
+    <p id="sent" style="display:none;color:#2f7d32;font-weight:600;">Thank you — your message is ready in your email app. (This site has no server, so the form opens your email instead of sending directly.)</p>
+  </div>
+  <h2>Before you write</h2>
+  <ul class="tick">
+    <li><strong>A calculator result looks wrong?</strong> Tell us the inputs you used and what you expected — the formula is on the tool page, so you can point at the exact step.</li>
+    <li><strong>Want a new tool?</strong> Say what it should calculate and what you would type in. The most-requested tools get built first.</li>
+    <li><strong>Found a mistake in a chart?</strong> The yarn weight chart follows the Craft Yarn Council standard — if your ball band disagrees, the ball band wins, and we want to know.</li>
+  </ul>
+</main>
+<footer class="site-footer">
+  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
+  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+</footer>
+<script>
+function sendMsg() {
+  var name = document.getElementById("cname").value || "A KnitYard visitor";
+  var email = document.getElementById("cemail").value || "";
+  var msg = document.getElementById("cmsg").value || "";
+  var subject = encodeURIComponent("KnitYard contact from " + name);
+  var body = encodeURIComponent(msg + "\n\n— " + name + (email ? " (" + email + ")" : ""));
+  window.location.href = "mailto:ahmadrazalashari5@gmail.com?subject=" + subject + "&body=" + body;
+  document.getElementById("sent").style.display = "block";
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gauge Converter — Stitches &amp; Rows Calculator</title>
+<meta name="description" content="Turn your gauge swatch into stitch and row counts. Enter stitches and rows per 4 inches and your target size to get your cast-on and row count.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
+      <a href="yarn-weight-converter.html">Yarn Weights</a>
+      <a href="gauge-converter.html">Gauge</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Sizes</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Gauge Swatch Converter</h1>
+  <p class="lead">Your swatch tells you the truth about your yarn, your hook and your hands. Enter what you counted, enter the size you want, and get your starting stitch count and row count.</p>
+
+  <div class="tool-box">
+    <label for="unit">Units</label>
+    <select id="unit">
+      <option value="in" selected>Inches (gauge per 4 in)</option>
+      <option value="cm">Centimetres (gauge per 10 cm)</option>
+    </select>
+
+    <label for="stsGauge">Stitches in your swatch (over 4 in / 10 cm)</label>
+    <input type="number" id="stsGauge" value="16" min="1" max="60" step="0.5">
+    <label for="rowsGauge">Rows in your swatch (over 4 in / 10 cm)</label>
+    <input type="number" id="rowsGauge" value="18" min="1" max="60" step="0.5">
+
+    <label for="targetW">Target width</label>
+    <input type="number" id="targetW" value="50" min="1" max="300" step="0.5">
+    <label for="targetL">Target length</label>
+    <input type="number" id="targetL" value="65" min="1" max="300" step="0.5">
+
+    <p><button class="calc-btn" type="button" onclick="calcGauge()">Convert my gauge</button></p>
+  </div>
+
+  <div class="result" id="result">
+    <p class="big" id="outSts"></p>
+    <p id="outRows"></p>
+    <p id="outGauge" style="font-size:0.95rem;color:#555;"></p>
+  </div>
+
+  <div class="method">
+    <h2 style="border:none;margin-top:0;">How the maths works</h2>
+    <p>Gauge is stitches per inch (or per centimetre). The tool divides your swatch count by 4 inches (or 10 cm) to get stitches per unit, then multiplies by your target size:</p>
+    <p><code>stitches across = target width × (swatch stitches ÷ 4)</code><br>
+    <code>rows = target length × (swatch rows ÷ 4)</code></p>
+    <p>Results are rounded to whole stitches and rows. If your pattern has a stitch repeat (for example, a multiple of 6 + 2), round to the nearest multiple of the repeat — the tool gives you the raw count so you can do that.</p>
+  </div>
+
+  <h2>How to measure a swatch properly</h2>
+  <ol>
+    <li><strong>Make it bigger than 4 × 4 in.</strong> Cast on enough stitches for at least 6 inches wide, work 6 inches tall, and measure the middle 4 inches — edges lie.</li>
+    <li><strong>Wash and dry it first.</strong> Measure after washing and drying it exactly as you will wash the finished piece. Wool grows, cotton shrinks, acrylic relaxes.</li>
+    <li><strong>Measure twice, in two places.</strong> Count stitches across the middle and again an inch lower. If the two counts differ, your tension is uneven — use the average.</li>
+    <li><strong>Count rows the same way.</strong> Rows matter as much as stitches for anything with a set length, like a sleeve or a blanket.</li>
+  </ol>
+
+  <h2>What if I have no swatch?</h2>
+  <p>Use the Craft Yarn Council standard gauge for your yarn weight as a starting point — see the <a href="yarn-weight-converter.html">yarn weight chart</a>. For worsted yarn, that is 16–20 knit stitches or 11–14 single crochet per 4 inches. It will get you close, but your own swatch is always more accurate.</p>
+</main>
+<footer class="site-footer">
+  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
+  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+</footer>
+<script>
+function calcGauge() {
+  var unit = document.getElementById("unit").value;
+  var divisor = unit === "in" ? 4 : 10;
+  var unitName = unit === "in" ? "in" : "cm";
+  var sts = parseFloat(document.getElementById("stsGauge").value);
+  var rows = parseFloat(document.getElementById("rowsGauge").value);
+  var w = parseFloat(document.getElementById("targetW").value);
+  var l = parseFloat(document.getElementById("targetL").value);
+  if (!sts || !rows || !w || !l) return;
+  var spi = sts / divisor;
+  var rpi = rows / divisor;
+  var totalSts = Math.round(w * spi);
+  var totalRows = Math.round(l * rpi);
+  document.getElementById("outSts").textContent = "Cast on / chain about " + totalSts.toLocaleString("en-US") + " stitches";
+  document.getElementById("outRows").textContent = "Work about " + totalRows.toLocaleString("en-US") + " rows";
+  document.getElementById("outGauge").textContent = "Your gauge: " + spi.toFixed(2) + " stitches and " + rpi.toFixed(2) + " rows per " + unitName + ". (" + w + " × " + spi.toFixed(2) + " = " + totalSts + " stitches; " + l + " × " + rpi.toFixed(2) + " = " + totalRows + " rows.)";
+  document.getElementById("result").classList.add("show");
+}
+calcGauge();
+</script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Much Yarn for a Blanket? Free Calculator</title>
+<meta name="description" content="Work out how much yarn a blanket needs in yards, metres and skeins. Pick a size, yarn weight and stitch — the maths is shown step by step.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
+      <a href="yarn-weight-converter.html">Yarn Weights</a>
+      <a href="gauge-converter.html">Gauge</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Sizes</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>How Much Yarn for a Blanket?</h1>
+  <p class="lead">Pick a blanket size, your yarn weight and your stitch. The calculator gives you the yards and metres to buy, and how many skeins that means — with a 10% allowance for tails, borders and mistakes already included.</p>
+
+  <div class="tool-box">
+    <label>Blanket size</label>
+    <div class="preset-row" id="presets">
+      <button type="button" data-w="30" data-l="36">Baby 30 × 36 in</button>
+      <button type="button" data-w="36" data-l="52">Crib 36 × 52 in</button>
+      <button type="button" data-w="50" data-l="65" class="active">Throw 50 × 65 in</button>
+      <button type="button" data-w="68" data-l="86">Twin 68 × 86 in</button>
+      <button type="button" data-w="86" data-l="94">Queen 86 × 94 in</button>
+      <button type="button" data-w="104" data-l="100">King 104 × 100 in</button>
+    </div>
+    <label for="width">Width (inches)</label>
+    <input type="number" id="width" value="50" min="1" max="200" step="0.5">
+    <label for="length">Length (inches)</label>
+    <input type="number" id="length" value="65" min="1" max="200" step="0.5">
+
+    <label for="weight">Yarn weight</label>
+    <select id="weight">
+      <option value="fingering">1 — Super Fine / Fingering</option>
+      <option value="sport">2 — Fine / Sport</option>
+      <option value="dk">3 — Light / DK</option>
+      <option value="worsted" selected>4 — Medium / Worsted</option>
+      <option value="bulky">5 — Bulky / Chunky</option>
+      <option value="superbulky">6 — Super Bulky</option>
+    </select>
+
+    <label for="stitch">Stitch / craft</label>
+    <select id="stitch">
+      <option value="sc">Crochet — single crochet</option>
+      <option value="hdc">Crochet — half double crochet</option>
+      <option value="dc" selected>Crochet — double crochet</option>
+      <option value="knit">Knitting — stockinette</option>
+    </select>
+
+    <label for="skeinYards">Yards per skein (from your yarn label)</label>
+    <input type="number" id="skeinYards" value="190" min="10" max="2000" step="1">
+    <p style="font-size:0.9rem;color:#555;margin:4px 0 0;">Default is the typical midpoint for the weight you picked — change it to match your ball band.</p>
+
+    <p><button class="calc-btn" type="button" onclick="calc()">Calculate yarn</button></p>
+  </div>
+
+  <div class="result" id="result">
+    <p class="big" id="outYards"></p>
+    <p id="outMeters"></p>
+    <p id="outSkeins"></p>
+    <p id="outChain"></p>
+    <p id="outBreakdown" style="font-size:0.9rem;color:#555;"></p>
+  </div>
+
+  <div class="method">
+    <h2 style="border:none;margin-top:0;">How the maths works</h2>
+    <p><strong>Formula:</strong> <code>yards to buy = width × length × yards-per-square-inch × weight multiplier × 1.10</code></p>
+    <p>Yarn use follows <strong>area</strong>, not stitch count. The yards-per-square-inch rates for worsted yarn were measured by unravelling worsted swatches: single crochet <strong>0.832</strong>, half double <strong>0.731</strong>, double crochet <strong>0.686</strong> yards per square inch. Knitting in stockinette uses about <strong>0.28</strong> yards per square inch of worsted — a worked example from a published calculator (a 50 × 60 in throw = 840 yards before the buffer).</p>
+    <p>Other yarn weights scale from worsted using the Craft Yarn Council gauge midpoints: super fine ×2.12, fine ×1.44, DK ×1.16, worsted ×1.00, bulky ×0.76, super bulky ×0.64. The final ×1.10 is the buy allowance — tails, joining, a modest border, and the ball you would otherwise run out of two rows from the end.</p>
+    <p><strong>Two honest limits.</strong> First, published models disagree by about 10–15% on the same blanket (one model gives 2,264 yards for a 50 × 60 in worsted double-crochet throw; another gives about 2,520). Second, this assumes you work near the standard gauge for your yarn — work tightly and you will use more. Your own 4 × 4 in swatch, weighed on a kitchen scale, is always more accurate than any table.</p>
+    <p><strong>Sources:</strong> Craft Yarn Council Standard Yarn Weight System (yarnstandards.com) for gauge and weight categories; measured swatch rates and weight multipliers as published by LTK Cuties' yarn calculator methodology; knit stockinette rate from EverydayCalcPro's worked example; blanket sizes from the Lion Brand blanket sizes guide. There is no official blanket-size standard — the Craft Yarn Council does not publish one.</p>
+  </div>
+
+  <h2>Typical amounts at a glance</h2>
+  <p>Worsted weight, double crochet, buy amount (10% buffer included):</p>
+  <table>
+    <tr><th>Blanket</th><th>Size (in)</th><th>Yards</th><th>Metres</th><th>Skeins*</th></tr>
+    <tr><td>Baby</td><td>30 × 36</td><td>815</td><td>745</td><td>5</td></tr>
+    <tr><td>Crib</td><td>36 × 52</td><td>1,413</td><td>1,292</td><td>8</td></tr>
+    <tr><td>Throw</td><td>50 × 65</td><td>2,452</td><td>2,243</td><td>13</td></tr>
+    <tr><td>Twin</td><td>68 × 86</td><td>4,413</td><td>4,035</td><td>24</td></tr>
+    <tr><td>Queen</td><td>86 × 94</td><td>6,100</td><td>5,578</td><td>33</td></tr>
+    <tr><td>King</td><td>104 × 100</td><td>7,848</td><td>7,176</td><td>42</td></tr>
+  </table>
+  <p style="font-size:0.9rem;color:#555;">*At 190 yards per 100 g skein (the typical worsted midpoint). Single crochet needs about 21% more than double crochet; half double about 7% more. See the <a href="crochet-blanket-size-chart.html">full blanket size chart</a>.</p>
+
+  <h2>Frequently asked questions</h2>
+  <h3>How much yarn for a 50 × 60 inch throw?</h3>
+  <p>About 2,265 yards of worsted yarn in double crochet, including the 10% buffer. In single crochet the same throw needs about 2,750 yards, because the stitches are denser.</p>
+  <h3>Does crochet use more yarn than knitting?</h3>
+  <p>Yes — crochet typically uses 25–40% more yarn than knitting the same size, because crochet stitches are taller and denser. That is why the calculator has separate rates for each craft.</p>
+  <h3>How many skeins should I buy?</h3>
+  <p>Divide the "yards to buy" by the yards printed on your skein and round up. Always buy from one dye lot, and keep one spare skein if the yarn is hand-dyed or likely to sell out.</p>
+</main>
+<footer class="site-footer">
+  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
+  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+</footer>
+<script>
+var RATES = { sc: 0.832, hdc: 0.731, dc: 0.686, knit: 0.28 };
+var MULT = { fingering: 2.12, sport: 1.44, dk: 1.16, worsted: 1.00, bulky: 0.76, superbulky: 0.64 };
+var SKEIN = { fingering: 400, sport: 315, dk: 250, worsted: 190, bulky: 130, superbulky: 78 };
+var GAUGE = { fingering: 7.25, sport: 6.125, dk: 5.625, worsted: 4.5, bulky: 3.375, superbulky: 2.25 };
+var STITCHNAME = { sc: "single crochet", hdc: "half double crochet", dc: "double crochet", knit: "stockinette" };
+
+document.getElementById("weight").addEventListener("change", function () {
+  document.getElementById("skeinYards").value = SKEIN[this.value];
+});
+document.querySelectorAll("#presets button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll("#presets button").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    document.getElementById("width").value = btn.dataset.w;
+    document.getElementById("length").value = btn.dataset.l;
+    calc();
+  });
+});
+function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+function calc() {
+  var w = parseFloat(document.getElementById("width").value);
+  var l = parseFloat(document.getElementById("length").value);
+  var weight = document.getElementById("weight").value;
+  var stitch = document.getElementById("stitch").value;
+  var skeinYards = parseFloat(document.getElementById("skeinYards").value);
+  if (!w || !l || !skeinYards) return;
+  var area = w * l;
+  var base = area * RATES[stitch] * MULT[weight];
+  var buy = base * 1.10;
+  var meters = buy * 0.9144;
+  var skeins = Math.ceil(buy / skeinYards);
+  var stitches = Math.round(w * GAUGE[weight]);
+  var label = stitch === "knit" ? "Cast on about" : "Starting chain about";
+  document.getElementById("outYards").textContent = "Buy about " + fmt(buy) + " yards";
+  document.getElementById("outMeters").textContent = "≈ " + fmt(meters) + " metres  •  " + fmt(base) + " yards before the 10% buffer";
+  document.getElementById("outSkeins").textContent = "Skeins to buy: " + skeins + " (at " + skeinYards + " yards per skein)";
+  document.getElementById("outChain").textContent = label + " " + stitches.toLocaleString("en-US") + " stitches — approximate, from the Craft Yarn Council standard gauge for this weight.";
+  document.getElementById("outBreakdown").textContent = "Area " + fmt(area) + " sq in × " + RATES[stitch] + " yd/sq in (" + STITCHNAME[stitch] + ", worsted) × " + MULT[weight] + " (" + weight + ") × 1.10 buffer.";
+  document.getElementById("result").classList.add("show");
+}
+calc();
+</script>
+</body>
+</html>

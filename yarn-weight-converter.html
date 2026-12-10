@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yarn Weight Conversion Chart &amp; Converter</title>
+<meta name="description" content="Convert yarn weights 0-7: lace to jumbo. Wraps per inch, hook and needle sizes, gauge and typical yards per 100 g — from the Craft Yarn Council standard.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="index.html">🧶 KnitYard</a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
+      <a href="yarn-weight-converter.html">Yarn Weights</a>
+      <a href="gauge-converter.html">Gauge</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Sizes</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <h1>Yarn Weight Conversion Chart &amp; Converter</h1>
+  <p class="lead">Yarn weights run from 0 (Lace) to 7 (Jumbo) in the Craft Yarn Council standard. Pick a weight below, or enter wraps per inch to identify an unlabeled yarn.</p>
+
+  <div class="tool-box">
+    <label for="weightSel">Choose a yarn weight</label>
+    <select id="weightSel">
+      <option value="0">0 — Lace</option>
+      <option value="1">1 — Super Fine (Fingering, Sock, Baby)</option>
+      <option value="2">2 — Fine (Sport, Baby)</option>
+      <option value="3">3 — Light (DK, Light Worsted)</option>
+      <option value="4" selected>4 — Medium (Worsted, Afghan, Aran)</option>
+      <option value="5">5 — Bulky (Chunky, Craft, Rug)</option>
+      <option value="6">6 — Super Bulky (Roving)</option>
+      <option value="7">7 — Jumbo (Roving)</option>
+    </select>
+    <div class="result show" id="weightResult" style="margin-top:16px;"></div>
+
+    <label for="wpi">Or identify a yarn by wraps per inch (WPI)</label>
+    <input type="number" id="wpi" placeholder="e.g. 11" min="1" max="45" step="1">
+    <p style="font-size:0.9rem;color:#555;margin:4px 0 0;">Wrap the yarn snugly around a ruler without stretching it, and count the wraps in one inch.</p>
+    <p><button class="calc-btn" type="button" onclick="findWpi()">Find my yarn weight</button></p>
+    <div class="result" id="wpiResult"></div>
+  </div>
+
+  <h2>Full yarn weight chart (Craft Yarn Council 0–7)</h2>
+  <table>
+    <tr><th>Weight</th><th>Also called</th><th>WPI</th><th>Knit gauge (sts / 4 in)</th><th>Needles</th><th>Crochet gauge (sc / 4 in)</th><th>Hooks</th><th>Typical yd / 100 g</th></tr>
+    <tr><td>0 — Lace</td><td>Fingering, 10-count thread</td><td>30–40+</td><td>33–40</td><td>1.5–2.25 mm (US 000–1)</td><td>32–42 dc*</td><td>Steel 1.6–1.4 mm / 2.25 mm</td><td>600–1,000+</td></tr>
+    <tr><td>1 — Super Fine</td><td>Sock, Fingering, Baby</td><td>14–30</td><td>27–32</td><td>2.25–3.25 mm (US 1–3)</td><td>21–32</td><td>2.25–3.5 mm (B-1 to E-4)</td><td>350–460</td></tr>
+    <tr><td>2 — Fine</td><td>Sport, Baby</td><td>12–18</td><td>23–26</td><td>3.25–3.75 mm (US 3–5)</td><td>16–20</td><td>3.5–4.5 mm (E-4 to 7)</td><td>280–350</td></tr>
+    <tr><td>3 — Light</td><td>DK, Light Worsted</td><td>11–15</td><td>21–24</td><td>3.75–4.5 mm (US 5–7)</td><td>12–17</td><td>4.5–5.5 mm (7 to I-9)</td><td>220–280</td></tr>
+    <tr><td>4 — Medium</td><td>Worsted, Afghan, Aran</td><td>9–12</td><td>16–20</td><td>4.5–5.5 mm (US 7–9)</td><td>11–14</td><td>5.5–6.5 mm (I-9 to K-10½)</td><td>160–220</td></tr>
+    <tr><td>5 — Bulky</td><td>Chunky, Craft, Rug</td><td>6–9</td><td>12–15</td><td>5.5–8 mm (US 9–11)</td><td>8–11</td><td>6.5–9 mm (K-10½ to M-13)</td><td>100–160</td></tr>
+    <tr><td>6 — Super Bulky</td><td>Super Bulky, Roving</td><td>5–6</td><td>7–11</td><td>8–12.75 mm (US 11–17)</td><td>7–9</td><td>9–15 mm (M-13 to Q)</td><td>55–100</td></tr>
+    <tr><td>7 — Jumbo</td><td>Jumbo, Roving</td><td>1–4</td><td>6 or fewer</td><td>12.75 mm+ (US 17+)</td><td>6 or fewer</td><td>15 mm+ (Q+)</td><td>Under 55</td></tr>
+  </table>
+  <p style="font-size:0.9rem;color:#555;">*Lace-weight crochet gauge is measured in double crochet, not single crochet. Gauge is over 4 inches (10 cm) in stockinette for knitting and single crochet for crochet.</p>
+
+  <div class="method">
+    <h2 style="border:none;margin-top:0;">Where these numbers come from</h2>
+    <p>The weight categories, wraps-per-inch ranges, gauge ranges, needle sizes and hook sizes are the <strong>Craft Yarn Council Standard Yarn Weight System</strong> (published at yarnstandards.com). The "typical yards per 100 g" column is <strong>not</strong> part of the official standard — it is the usual range from retailer listings, and brands vary, so always check your ball band.</p>
+    <p>WPI ranges overlap between neighbouring weights (for example, 11 WPI sits in both Light and Medium), because fibre density and twist affect thickness. When a yarn falls on a boundary, your swatch — not the chart — decides.</p>
+  </div>
+
+  <h2>How to substitute one yarn for another</h2>
+  <ol>
+    <li><strong>Match the weight first.</strong> A pattern written for worsted (4) needs another weight-4 yarn, or the gauge will not match.</li>
+    <li><strong>Check the yardage, not the weight in grams.</strong> Two 100 g balls of worsted can hold 160 or 220 yards. Divide the pattern's total yardage by your yarn's yards per ball to get the number of balls.</li>
+    <li><strong>Swatch in the substitute yarn.</strong> Even within one weight, fibres behave differently — cotton drapes, wool bounces, acrylic is springy. Wash the swatch the way you will wash the finished piece.</li>
+  </ol>
+</main>
+<footer class="site-footer">
+  <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy Policy</a>
+  <p>© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+</footer>
+<script>
+var DATA = {
+  0: { name: "0 — Lace", also: "Fingering, 10-count crochet thread, cobweb", wpi: "30–40+", knit: "33–40 sts per 4 in", needles: "1.5–2.25 mm (US 000–1)", crochet: "32–42 double crochet per 4 in", hooks: "Steel 1.6–1.4 mm / regular 2.25 mm (Steel 6–8 / B-1)", yards: "600–1,000+ yards per 100 g", use: "Shawls, doilies, fine lace" },
+  1: { name: "1 — Super Fine", also: "Sock, Fingering, Baby", wpi: "14–30", knit: "27–32 sts per 4 in", needles: "2.25–3.25 mm (US 1–3)", crochet: "21–32 single crochet per 4 in", hooks: "2.25–3.5 mm (B-1 to E-4)", yards: "350–460 yards per 100 g", use: "Socks, light shawls, baby things" },
+  2: { name: "2 — Fine", also: "Sport, Baby", wpi: "12–18", knit: "23–26 sts per 4 in", needles: "3.25–3.75 mm (US 3–5)", crochet: "16–20 single crochet per 4 in", hooks: "3.5–4.5 mm (E-4 to 7)", yards: "280–350 yards per 100 g", use: "Light sweaters, baby clothes" },
+  3: { name: "3 — Light", also: "DK, Light Worsted", wpi: "11–15", knit: "21–24 sts per 4 in", needles: "3.75–4.5 mm (US 5–7)", crochet: "12–17 single crochet per 4 in", hooks: "4.5–5.5 mm (7 to I-9)", yards: "220–280 yards per 100 g", use: "Garments, lighter blankets" },
+  4: { name: "4 — Medium", also: "Worsted, Afghan, Aran", wpi: "9–12", knit: "16–20 sts per 4 in", needles: "4.5–5.5 mm (US 7–9)", crochet: "11–14 single crochet per 4 in", hooks: "5.5–6.5 mm (I-9 to K-10½)", yards: "160–220 yards per 100 g", use: "Blankets, hats, sweaters, toys" },
+  5: { name: "5 — Bulky", also: "Chunky, Craft, Rug", wpi: "6–9", knit: "12–15 sts per 4 in", needles: "5.5–8 mm (US 9–11)", crochet: "8–11 single crochet per 4 in", hooks: "6.5–9 mm (K-10½ to M-13)", yards: "100–160 yards per 100 g", use: "Warm blankets, rugs, quick hats" },
+  6: { name: "6 — Super Bulky", also: "Super Bulky, Roving", wpi: "5–6", knit: "7–11 sts per 4 in", needles: "8–12.75 mm (US 11–17)", crochet: "7–9 single crochet per 4 in", hooks: "9–15 mm (M-13 to Q)", yards: "55–100 yards per 100 g", use: "Chunky throws, cowls, fast projects" },
+  7: { name: "7 — Jumbo", also: "Jumbo, Roving", wpi: "1–4", knit: "6 sts or fewer per 4 in", needles: "12.75 mm and larger (US 17+)", crochet: "6 single crochet or fewer per 4 in", hooks: "15 mm and larger (Q+)", yards: "Under 55 yards per 100 g", use: "Arm knitting, giant blankets" }
+};
+function showWeight() {
+  var d = DATA[document.getElementById("weightSel").value];
+  document.getElementById("weightResult").innerHTML =
+    "<p class='big'>" + d.name + "</p>" +
+    "<p><strong>Also called:</strong> " + d.also + "</p>" +
+    "<p><strong>Wraps per inch:</strong> " + d.wpi + " &nbsp;•&nbsp; <strong>Typical:</strong> " + d.yards + "</p>" +
+    "<p><strong>Knitting:</strong> " + d.knit + " on " + d.needles + "</p>" +
+    "<p><strong>Crochet:</strong> " + d.crochet + " with a " + d.hooks + " hook</p>" +
+    "<p><strong>Good for:</strong> " + d.use + "</p>";
+}
+document.getElementById("weightSel").addEventListener("change", showWeight);
+showWeight();
+function findWpi() {
+  var w = parseFloat(document.getElementById("wpi").value);
+  var el = document.getElementById("wpiResult");
+  if (!w) { el.classList.remove("show"); return; }
+  var ranges = [[0, 30, 99], [1, 14, 30], [2, 12, 18], [3, 11, 15], [4, 9, 12], [5, 6, 9], [6, 5, 6], [7, 1, 4]];
+  var hits = ranges.filter(function (r) { return w >= r[1] && w <= r[2]; }).map(function (r) { return DATA[r[0]].name + " (" + DATA[r[0]].also + ")"; });
+  el.innerHTML = hits.length
+    ? "<p><strong>" + w + " wraps per inch matches:</strong> " + hits.join(" and ") + ".</p><p style='font-size:0.9rem;color:#555;'>Ranges overlap, so check the gauge on your ball band and swatch to confirm.</p>"
+    : "<p>No standard weight matches " + w + " WPI — re-count the wraps, keeping them snug but not stretched.</p>";
+  el.classList.add("show");
+}
+</script>
+</body>
+</html>
