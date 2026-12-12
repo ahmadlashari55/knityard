@@ -1,0 +1,23 @@
+# KnitYard
+
+> KnitYard is a free collection of yarn calculators and reference charts for knitters and crocheters. Its tools estimate blanket yarn, convert yarn weights, turn gauge swatches into stitch and row counts, and calculate beanie sizing, while showing the maths and sources behind each result.
+
+Calculators run in the browser without an account. Results are planning estimates because yarn, tension, stitch pattern, and finishing choices vary; users should make and measure a gauge swatch before buying yarn or starting a project.
+
+## Calculators
+
+- [Blanket Yarn Calculator](https://ahmadlashari55.github.io/knityard/blanket-yarn-calculator.html): Estimates yarn needed for a blanket in yards, metres, and skeins from blanket size, yarn weight, stitch, and gauge.
+- [Yarn Weight Converter](https://ahmadlashari55.github.io/knityard/yarn-weight-converter.html): Converts between yarn weights 0–7 and shows wraps per inch, hook and needle sizes, gauge, and typical yardage per 100 grams.
+- [Gauge Swatch Converter](https://ahmadlashari55.github.io/knityard/gauge-converter.html): Converts stitches and rows per 4 inches into cast-on and row counts for a target project size.
+- [Beanie Size Calculator](https://ahmadlashari55.github.io/knityard/beanie-size-calculator.html): Calculates cast-on stitches, brim rows, body length, and crown decreases for fitted or slouchy beanies from head size and gauge.
+
+## Reference
+
+- [Crochet Blanket Size Chart](https://ahmadlashari55.github.io/knityard/crochet-blanket-size-chart.html): Lists common crochet blanket sizes from lovey to king in inches and centimetres, with estimated yarn amounts.
+- [KnitYard home](https://ahmadlashari55.github.io/knityard/): Overview of the free knitting and crochet calculators and reference chart.
+
+## Optional
+
+- [About KnitYard](https://ahmadlashari55.github.io/knityard/about.html): Explains the site's approach, shown maths, sources, and estimate warnings.
+- [Contact](https://ahmadlashari55.github.io/knityard/contact.html): Send a question, correction, or calculator request.
+- [Privacy Policy](https://ahmadlashari55.github.io/knityard/privacy.html): Explains that calculators run in the browser and personal data is not collected for tracking.
