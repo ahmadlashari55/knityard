@@ -14,6 +14,12 @@ Four free browser-based calculators for knitters and crocheters: a blanket yarn 
 
 Plus `about.html`, `contact.html` and `privacy.html`.
 
+## Screenshots
+
+![KnitYard homepage](screenshots/homepage.png)
+
+![Blanket Yarn Calculator](screenshots/blanket-yarn-calculator.png)
+
 ## The yarn maths (verified against published sources, 10 Dec 2026)
 
 Blanket calculator: `yards to buy = W × L × rate × weight multiplier × 1.10`
