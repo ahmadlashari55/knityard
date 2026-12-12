@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<title>Beanie Size Calculator — Cast-On &amp; Crown Rows</title>
+<meta name="description" content="Work out cast-on stitches, brim rows, body length and crown decreases for a fitted or slouchy beanie from head size and your gauge. Maths shown.">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Beanie Size Calculator","url":"https://ahmadlashari55.github.io/knityard/beanie-size-calculator.html","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Cast-on stitches, brim rows, body length and crown decreases for a fitted or slouchy beanie, from head circumference and gauge."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many stitches should I cast on for an adult beanie?","acceptedAnswer":{"@type":"Answer","text":"For a 22 inch head at 5 stitches per inch, make the hat 10% smaller than the head (19.8 inches), so cast on about 96 stitches rounded to a multiple of 8. Your own gauge changes the number, so measure a swatch first."}},{"@type":"Question","name":"Why is a beanie smaller than the head?","acceptedAnswer":{"@type":"Answer","text":"Knitted fabric stretches. A fitted beanie is usually made about 10% smaller than the head circumference (negative ease) so it grips and stays on instead of sliding off."}},{"@type":"Question","name":"How tall should a beanie be?","acceptedAnswer":{"@type":"Answer","text":"A fitted adult beanie is about 8.5 to 9 inches from brim edge to crown top. Add about 2 inches of body length for a slouchy beanie, or more if you want a folded brim."}},{"@type":"Question","name":"When do I start the crown decreases?","acceptedAnswer":{"@type":"Answer","text":"Start when the hat measures the finished height minus the crown length. This calculator works that length out from your row gauge and an 8-wedge decrease plan."}}]}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="index.html"><svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#b4502a"/><g fill="none" stroke="#f7ead9" stroke-width="4" stroke-linecap="round"><path d="M6 22c8-5 16 4 24-1s16 4 28-1"/><path d="M4 32c8-5 16 4 24-1s18 4 28-1"/><path d="M6 42c8-5 16 4 24-1s16 4 28-1"/></g></svg><span>KnitYard</span></a>
+    <nav class="main-nav">
+      <a href="index.html">Home</a>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn</a>
+      <a href="yarn-weight-converter.html">Yarn Weights</a>
+      <a href="gauge-converter.html">Gauge</a>
+      <a href="beanie-size-calculator.html">Beanie Size</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Sizes</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep" aria-hidden="true">›</span><span class="crumb-current">Beanie Size Calculator</span></nav>
+  <h1>Beanie Size Calculator</h1>
+  <p class="lead">Enter the head circumference and your gauge. The calculator gives you the cast-on count, brim rows, how long to knit before the crown, and an 8-wedge crown decrease plan — for a fitted beanie or a slouchy one.</p>
+
+  <div class="tool-box">
+    <label>Size presets (Craft Yarn Council head ranges, midpoint used)</label>
+    <div class="preset-row" id="presets">
+      <button type="button" data-head="15" data-height="6">Baby 15 in</button>
+      <button type="button" data-head="17" data-height="7">Toddler 17 in</button>
+      <button type="button" data-head="19" data-height="7.5">Child 19 in</button>
+      <button type="button" data-head="21" data-height="8">Tween 21 in</button>
+      <button type="button" data-head="22" data-height="8.5" class="active">Adult woman 22 in</button>
+      <button type="button" data-head="23" data-height="9">Adult man 23 in</button>
+    </div>
+
+    <label for="unit">Units</label>
+    <select id="unit">
+      <option value="in" selected>Inches</option>
+      <option value="cm">Centimetres</option>
+    </select>
+
+    <label for="head" id="headLabel">Head circumference (inches)</label>
+    <input type="number" id="head" value="22" min="5" max="80" step="0.25">
+    <p style="font-size:0.9rem;color:#555;margin:4px 0 0;">Measure around the forehead and the widest part of the back of the head.</p>
+
+    <label for="spi" id="spiLabel">Gauge — stitches per inch</label>
+    <input type="number" id="spi" value="5" min="0.5" max="15" step="0.25">
+    <label for="rpi" id="rpiLabel">Gauge — rows per inch</label>
+    <input type="number" id="rpi" value="6" min="0.5" max="20" step="0.25">
+    <p style="font-size:0.9rem;color:#555;margin:4px 0 0;">From your swatch: count stitches over 4 in (10 cm) and divide by 4 (or 10). No swatch yet? See the <a href="gauge-converter.html">gauge converter</a>.</p>
+
+    <label for="style">Hat style</label>
+    <select id="style">
+      <option value="fitted" selected>Fitted beanie (10% negative ease)</option>
+      <option value="slouchy">Slouchy beanie (same brim, 2 in / 5 cm extra body)</option>
+    </select>
+
+    <label for="height" id="heightLabel">Finished hat height, fitted (inches)</label>
+    <input type="number" id="height" value="8.5" min="2" max="40" step="0.25">
+    <label for="brim" id="brimLabel">Brim length (inches)</label>
+    <input type="number" id="brim" value="2" min="0" max="15" step="0.25">
+    <p style="font-size:0.9rem;color:#555;margin:4px 0 0;">Double the brim length if you want it to fold up.</p>
+
+    <p><button class="calc-btn" type="button" onclick="calcHat()">Calculate my beanie</button></p>
+  </div>
+
+  <div class="result" id="result">
+    <p class="big" id="outCastOn"></p>
+    <p id="outCirc"></p>
+    <p id="outBrim"></p>
+    <p id="outBody"></p>
+    <p id="outCrown"></p>
+    <p id="outHeight"></p>
+    <p id="outBreakdown" style="font-size:0.9rem;color:#555;"></p>
+  </div>
+
+  <div class="method">
+    <h2 style="border:none;margin-top:0;">How the maths works</h2>
+    <p><strong>Cast-on:</strong> <code>cast-on = head × 0.90 × stitches per inch</code>, rounded to the nearest <strong>multiple of 8</strong>. The ×0.90 is 10% negative ease — the hat is made smaller than the head so the stretch grips. A multiple of 8 works for 1×1 and 2×2 ribbing and splits evenly into 8 crown wedges. If your stitch pattern has a different repeat, round to that repeat instead.</p>
+    <p><strong>Crown:</strong> 8 wedges, decrease 1 stitch in each wedge (8 stitches per decrease round) every other round, until 8 stitches remain. That takes <code>(cast-on ÷ 8) − 1</code> decrease rounds, with a plain round between decreases. Draw the tail through the last 8 stitches and pull closed.</p>
+    <p><strong>Body length:</strong> <code>knit until = finished height − crown length</code>, where crown length is the crown rounds divided by your row gauge. A slouchy beanie keeps the same cast-on (the brim still has to grip) and adds 2 in (5 cm) to the body.</p>
+    <p><strong>Honest limits.</strong> Head sizes below are the Craft Yarn Council ranges. The Council does not publish hat heights, and published charts disagree: fitted heights (brim edge to crown top, no fold) run about 8.5–9 in for adults, while charts that allow for a folded brim or slouch list 11–11.5 in. This page uses the fitted heights and says so — add length for a fold. Ribbing also pulls in more than stockinette, so try the brim on after a few rounds if you can.</p>
+    <p><strong>Sources:</strong> Craft Yarn Council head circumference chart (yarnstandards.com) for head ranges; fitted hat heights are the values pattern writers commonly use (e.g. B.Hooked's hat height chart); folded-brim heights as listed by Knit Picks. Negative ease of about 10% is the standard rule for a fitted knitted hat.</p>
+  </div>
+
+  <h2>Standard head sizes</h2>
+  <p>Head circumference ranges from the Craft Yarn Council. Hat height is a typical fitted height (no folded brim) — approximate, because charts differ.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Size</th><th>Head (in)</th><th>Head (cm)</th><th>Typical fitted hat height</th></tr>
+    <tr><td>Preemie</td><td>9–12</td><td>23–30.5</td><td>≈ 4 in (10 cm)</td></tr>
+    <tr><td>Baby</td><td>14–16</td><td>35.5–40.5</td><td>≈ 6 in (15 cm)</td></tr>
+    <tr><td>Toddler</td><td>16–18</td><td>40.5–46</td><td>≈ 7 in (18 cm)</td></tr>
+    <tr><td>Child</td><td>18–20</td><td>45.5–51</td><td>≈ 7.5 in (19 cm)</td></tr>
+    <tr><td>Tween</td><td>20–22</td><td>51–56</td><td>≈ 8 in (20.5 cm)</td></tr>
+    <tr><td>Adult woman</td><td>21–23</td><td>53–58.5</td><td>≈ 8.5 in (21.5 cm)</td></tr>
+    <tr><td>Adult man</td><td>22–24</td><td>56–61</td><td>≈ 9 in (23 cm)</td></tr>
+  </table></div>
+  <p style="font-size:0.9rem;color:#555;">Making for someone between sizes? Measure the actual head if you can — a tape measure beats any chart. For a folded brim, add the fold depth to the height (an adult folded-brim beanie is often listed at about 11 in total).</p>
+
+  <h2>Frequently asked questions</h2>
+  <h3>How many stitches should I cast on for an adult beanie?</h3>
+  <p>For a 22 in head at 5 stitches per inch: 22 × 0.90 × 5 = 99, rounded to a multiple of 8 = <strong>96 stitches</strong>. At a chunkier 3.5 stitches per inch the same head needs about 72. Your gauge decides — swatch first.</p>
+  <h3>Why is a beanie smaller than the head?</h3>
+  <p>Knitted fabric stretches. A fitted beanie is usually made about 10% smaller than the head circumference — called negative ease — so it grips and stays on. A hat made exactly head-size usually slides down over the eyes.</p>
+  <h3>How tall should a beanie be?</h3>
+  <p>About 8.5–9 in from brim edge to crown top for a fitted adult beanie that covers the ears. Add about 2 in for slouch, and double the brim section if you want a fold-up brim.</p>
+  <h3>When do I start the crown decreases?</h3>
+  <p>When the hat measures the finished height minus the crown length. The calculator works that out from your row gauge: for the default adult size above, knit to about 5 in, then start the 8-wedge decreases.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <p class="footer-name">KnitYard</p>
+      <p>Free yarn calculators for knitters &amp; crocheters. The number first, the maths shown.</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Tools</p>
+      <a href="blanket-yarn-calculator.html">Blanket Yarn Calculator</a>
+      <a href="yarn-weight-converter.html">Yarn Weight Converter</a>
+      <a href="gauge-converter.html">Gauge Converter</a>
+      <a href="beanie-size-calculator.html">Beanie Size Calculator</a>
+      <a href="crochet-blanket-size-chart.html">Blanket Size Chart</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-heading">Site</p>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html">Home</a>
+    </div>
+  </div>
+  <p class="footer-note">© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
+</footer>
+<script>
+function computeHat(head, spi, rpi, style, height, brim, unit) {
+  var ease = 0.90;
+  var slouch = style === "slouchy" ? (unit === "cm" ? 5 : 2) : 0;
+  var finishedCirc = head * ease;
+  var rawSts = finishedCirc * spi;
+  var castOn = Math.max(8, Math.round(rawSts / 8) * 8);
+  var actualCirc = castOn / spi;
+  var wedge = castOn / 8;
+  var decRounds = wedge - 1;
+  var crownRounds = decRounds > 0 ? decRounds * 2 - 1 : 0;
+  var crownLength = crownRounds / rpi;
+  var finishedHeight = height + slouch;
+  var bodyLength = finishedHeight - crownLength;
+  var brimRows = Math.round(brim * rpi);
+  var bodyRowsAfterBrim = Math.max(0, Math.round((bodyLength - brim) * rpi));
+  var totalRows = Math.round(finishedHeight * rpi);
+  return {
+    finishedCirc: finishedCirc, rawSts: rawSts, castOn: castOn,
+    actualCirc: actualCirc, wedge: wedge, decRounds: decRounds,
+    crownRounds: crownRounds, crownLength: crownLength,
+    finishedHeight: finishedHeight, bodyLength: bodyLength,
+    brimRows: brimRows, bodyRowsAfterBrim: bodyRowsAfterBrim,
+    totalRows: totalRows
+  };
+}
+// DOM wiring below
+function fmt1(n) { return (Math.round(n * 10) / 10).toString(); }
+document.querySelectorAll("#presets button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    document.querySelectorAll("#presets button").forEach(function (b) { b.classList.remove("active"); });
+    btn.classList.add("active");
+    var unit = document.getElementById("unit").value;
+    var f = unit === "cm" ? 2.54 : 1;
+    document.getElementById("head").value = Math.round(parseFloat(btn.dataset.head) * f * 10) / 10;
+    document.getElementById("height").value = Math.round(parseFloat(btn.dataset.height) * f * 10) / 10;
+    calcHat();
+  });
+});
+document.getElementById("unit").addEventListener("change", function () {
+  var toCm = this.value === "cm";
+  var f = toCm ? 2.54 : 1 / 2.54;
+  ["head", "height", "brim"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.value = Math.round(parseFloat(el.value) * f * 10) / 10;
+  });
+  ["spi", "rpi"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.value = Math.round(parseFloat(el.value) / f * 100) / 100;
+  });
+  var u = toCm ? "centimetres" : "inches";
+  var pu = toCm ? "cm" : "inch";
+  document.getElementById("headLabel").textContent = "Head circumference (" + u + ")";
+  document.getElementById("spiLabel").textContent = "Gauge — stitches per " + pu;
+  document.getElementById("rpiLabel").textContent = "Gauge — rows per " + pu;
+  document.getElementById("heightLabel").textContent = "Finished hat height, fitted (" + u + ")";
+  document.getElementById("brimLabel").textContent = "Brim length (" + u + ")";
+  calcHat();
+});
+function calcHat() {
+  var unit = document.getElementById("unit").value;
+  var u = unit === "cm" ? "cm" : "in";
+  var head = parseFloat(document.getElementById("head").value);
+  var spi = parseFloat(document.getElementById("spi").value);
+  var rpi = parseFloat(document.getElementById("rpi").value);
+  var style = document.getElementById("style").value;
+  var height = parseFloat(document.getElementById("height").value);
+  var brim = parseFloat(document.getElementById("brim").value);
+  if (!head || !spi || !rpi || !height) return;
+  var r = computeHat(head, spi, rpi, style, height, brim || 0, unit);
+  document.getElementById("outCastOn").textContent = "Cast on " + r.castOn + " stitches";
+  document.getElementById("outCirc").textContent = "Finished hat: about " + fmt1(r.actualCirc) + " " + u + " around (10% smaller than the " + fmt1(head) + " " + u + " head, so it stretches on and grips).";
+  document.getElementById("outBrim").textContent = "Brim: work ribbing for about " + r.brimRows + " rows (" + fmt1(brim) + " " + u + ").";
+  document.getElementById("outBody").textContent = "Body: knit until the hat measures about " + fmt1(r.bodyLength) + " " + u + " from the cast-on edge (about " + r.bodyRowsAfterBrim + " more rows after the brim), then start the crown.";
+  document.getElementById("outCrown").textContent = "Crown: 8 wedges of " + r.wedge + " stitches. Decrease 8 stitches (1 per wedge) every other round, " + r.decRounds + " decrease rounds, " + r.crownRounds + " crown rounds total (about " + fmt1(r.crownLength) + " " + u + "), until 8 stitches remain. Cut yarn, thread through, pull closed.";
+  document.getElementById("outHeight").textContent = "Finished height: about " + fmt1(r.finishedHeight) + " " + u + (style === "slouchy" ? " (includes the extra slouch length)" : "") + " — roughly " + r.totalRows + " rows in total.";
+  document.getElementById("outBreakdown").textContent = fmt1(head) + " " + u + " head × 0.90 ease = " + fmt1(r.finishedCirc) + " " + u + " × " + spi + " sts/" + u + " = " + fmt1(r.rawSts) + " sts, rounded to the nearest multiple of 8 = " + r.castOn + ".";
+  document.getElementById("result").classList.add("show");
+}
+calcHat();
+</script>
+</body>
+</html>
