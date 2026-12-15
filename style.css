@@ -185,9 +185,10 @@ button.calc-btn:hover { background: var(--terra-dark); transform: translateY(-1p
   margin-bottom: 14px;
 }
 .card-icon svg { width: 28px; height: 28px; }
-.card h3 { margin: 0 0 6px; font-size: 1.22rem; }
-.card h3 a { text-decoration: none; color: var(--ink); }
-.card h3 a:hover { color: var(--terra); }
+.card h2 { margin: 0 0 6px; font-size: 1.22rem; padding-bottom: 0; border-bottom: none; }
+.card h2::before { display: none; }
+.card h2 a { text-decoration: none; color: var(--ink); }
+.card h2 a:hover { color: var(--terra); }
 .card p { margin: 0 0 12px; color: var(--muted); font-size: 0.96rem; flex: 1; }
 .card .card-link { font-weight: 700; font-size: 0.95rem; }
 .card .card-link::after { content: " →"; }
