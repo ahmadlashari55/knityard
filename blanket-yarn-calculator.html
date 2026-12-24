@@ -7,6 +7,12 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <title>How Much Yarn for a Blanket? Free Calculator</title>
 <meta name="description" content="Work out how much yarn a blanket needs in yards, metres and skeins. Pick a size, yarn weight and stitch — the maths is shown step by step.">
+<link rel="canonical" href="https://ahmadlashari55.github.io/knityard/blanket-yarn-calculator.html">
+<meta property="og:title" content="How Much Yarn for a Blanket? Free Calculator">
+<meta property="og:description" content="Work out how much yarn a blanket needs in yards, metres and skeins. Pick a size, yarn weight and stitch — the maths is shown step by step.">
+<meta property="og:url" content="https://ahmadlashari55.github.io/knityard/blanket-yarn-calculator.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="KnitYard">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
 {
@@ -26,7 +32,7 @@
       "name": "Does crochet use more yarn than knitting?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes — crochet typically uses 25–40% more yarn than knitting the same size, because crochet stitches are taller and denser. That is why the calculator has separate rates for each craft."
+        "text": "Usually, but it depends on the stitch. Worked in the same yarn at a similar gauge, double crochet uses roughly 25–30% more yarn than stockinette, half double about a third more, and single crochet up to about 60% more. Loose crochet or tight knitting can close that gap — gauge matters as much as craft, which is why the calculator has a separate rate for each stitch."
       }
     },
     {
@@ -87,9 +93,9 @@
 
     <label for="stitch">Stitch / craft</label>
     <select id="stitch">
-      <option value="sc">Crochet — single crochet</option>
-      <option value="hdc">Crochet — half double crochet</option>
-      <option value="dc" selected>Crochet — double crochet</option>
+      <option value="sc">Crochet — single crochet (UK: double crochet)</option>
+      <option value="hdc">Crochet — half double crochet (UK: half treble)</option>
+      <option value="dc" selected>Crochet — double crochet (UK: treble)</option>
       <option value="knit">Knitting — stockinette</option>
     </select>
 
@@ -102,6 +108,7 @@
 
   <div class="result" id="result">
     <p class="big" id="outYards"></p>
+    <p id="outRange"></p>
     <p id="outMeters"></p>
     <p id="outSkeins"></p>
     <p id="outChain"></p>
@@ -111,14 +118,15 @@
   <div class="method">
     <h2 style="border:none;margin-top:0;">How the maths works</h2>
     <p><strong>Formula:</strong> <code>yards to buy = width × length × yards-per-square-inch × weight multiplier × 1.10</code></p>
-    <p>Yarn use follows <strong>area</strong>, not stitch count. The yards-per-square-inch rates for worsted yarn were measured by unravelling worsted swatches: single crochet <strong>0.832</strong>, half double <strong>0.731</strong>, double crochet <strong>0.686</strong> yards per square inch. Knitting in stockinette uses about <strong>0.28</strong> yards per square inch of worsted — a worked example from a published calculator (a 50 × 60 in throw = 840 yards before the buffer).</p>
+    <p>Yarn use follows <strong>area</strong>, not stitch count. The yards-per-square-inch rates for worsted yarn come from measured swatches at a loose, typical blanket gauge: single crochet <strong>0.832</strong>, half double <strong>0.731</strong>, double crochet <strong>0.686</strong> yards per square inch. Knitting in stockinette uses about <strong>0.75</strong> yards per square inch of worsted (measured swatches and real throw patterns put it around 0.70–0.85, depending on gauge).</p>
     <p>Other yarn weights scale from worsted using the Craft Yarn Council gauge midpoints: super fine ×2.12, fine ×1.44, DK ×1.16, worsted ×1.00, bulky ×0.76, super bulky ×0.64. The final ×1.10 is the buy allowance — tails, joining, a modest border, and the ball you would otherwise run out of two rows from the end.</p>
-    <p><strong>Two honest limits.</strong> First, published models disagree by about 10–15% on the same blanket (one model gives 2,264 yards for a 50 × 60 in worsted double-crochet throw; another gives about 2,520). Second, this assumes you work near the standard gauge for your yarn — work tightly and you will use more. Your own 4 × 4 in swatch, weighed on a kitchen scale, is always more accurate than any table.</p>
-    <p><strong>Sources:</strong> Craft Yarn Council Standard Yarn Weight System (yarnstandards.com) for gauge and weight categories; measured swatch rates and weight multipliers as published by LTK Cuties' yarn calculator methodology; knit stockinette rate from EverydayCalcPro's worked example; blanket sizes from the Lion Brand blanket sizes guide. There is no official blanket-size standard — the Craft Yarn Council does not publish one.</p>
+    <p><strong>Two honest limits.</strong> First, published swatch measurements disagree by about 15–30% between sources depending on stitch — roughly 30% for single and half double crochet, about 15% for double crochet, partly because sources assume different gauges. Second, this assumes you work near the standard gauge for your yarn — work tightly and you will use more. Your own 4 × 4 in swatch, weighed on a kitchen scale, is always more accurate than any table.</p>
+    <p><strong>Sources:</strong> Craft Yarn Council Standard Yarn Weight System (yarnstandards.com) for gauge and weight categories; crochet swatch rates and weight multipliers as published by LTK Cuties' yarn calculator methodology; knit stockinette rate from measured worsted swatches (Elizabeth Smith Knits), a real throw pattern (Tin Can Knits "Malt", 48 × 52 in = 2,000 yards) and Lion Brand's blanket yardage chart; crochet-versus-knit comparison from Interweave's weighed same-yarn test; blanket sizes from the Lion Brand blanket sizes guide. There is no official blanket-size standard — the Craft Yarn Council does not publish one.</p>
   </div>
 
   <h2>Typical amounts at a glance</h2>
   <p>Worsted weight, double crochet, buy amount (10% buffer included):</p>
+  <p>These amounts assume dense double crochet at standard gauge with the 10% buy allowance already included, so they can look higher than some guides — open, lacy stitches or a loose gauge can use about a third less, which is why a few charts quote 1,200–1,800 yards for a throw.</p>
   <div class="table-wrap"><table>
     <tr><th>Blanket</th><th>Size (in)</th><th>Yards</th><th>Metres</th><th>Skeins*</th></tr>
     <tr><td>Baby</td><td>30 × 36</td><td>815</td><td>745</td><td>5</td></tr>
@@ -134,7 +142,7 @@
   <h3>How much yarn for a 50 × 60 inch throw?</h3>
   <p>About 2,265 yards of worsted yarn in double crochet, including the 10% buffer. In single crochet the same throw needs about 2,750 yards, because the stitches are denser.</p>
   <h3>Does crochet use more yarn than knitting?</h3>
-  <p>Yes — crochet typically uses 25–40% more yarn than knitting the same size, because crochet stitches are taller and denser. That is why the calculator has separate rates for each craft.</p>
+  <p>Usually, but it depends on the stitch. Worked in the same yarn at a similar gauge, double crochet uses roughly 25–30% more yarn than stockinette, half double about a third more, and single crochet up to about 60% more. Loose crochet or tight knitting can close that gap — gauge matters as much as craft, which is why the calculator has a separate rate for each stitch.</p>
   <h3>How many skeins should I buy?</h3>
   <p>Divide the "yards to buy" by the yards printed on your skein and round up. Always buy from one dye lot, and keep one spare skein if the yarn is hand-dyed or likely to sell out.</p>
     <section>
@@ -167,7 +175,7 @@
   <p class="footer-note">© 2026 KnitYard. All tools are free. Yarn amounts are estimates — always check with a swatch.</p>
 </footer>
 <script>
-var RATES = { sc: 0.832, hdc: 0.731, dc: 0.686, knit: 0.28 };
+var RATES = { sc: 0.832, hdc: 0.731, dc: 0.686, knit: 0.75 };
 var MULT = { fingering: 2.12, sport: 1.44, dk: 1.16, worsted: 1.00, bulky: 0.76, superbulky: 0.64 };
 var SKEIN = { fingering: 400, sport: 315, dk: 250, worsted: 190, bulky: 130, superbulky: 78 };
 var GAUGE = { fingering: 7.25, sport: 6.125, dk: 5.625, worsted: 4.5, bulky: 3.375, superbulky: 2.25 };
@@ -201,6 +209,7 @@ function calc() {
   var stitches = Math.round(w * GAUGE[weight]);
   var label = stitch === "knit" ? "Cast on about" : "Starting chain about";
   document.getElementById("outYards").textContent = "Buy about " + fmt(buy) + " yards";
+  document.getElementById("outRange").textContent = "Likely range: about " + fmt(buy * 0.85) + "–" + fmt(buy * 1.15) + " yards (±15% for gauge and tension) — buy the amount above, and keep the receipt until the blanket is done.";
   document.getElementById("outMeters").textContent = "≈ " + fmt(meters) + " metres  •  " + fmt(base) + " yards before the 10% buffer";
   document.getElementById("outSkeins").textContent = "Skeins to buy: " + skeins + " (at " + skeinYards + " yards per skein)";
   document.getElementById("outChain").textContent = label + " " + stitches.toLocaleString("en-US") + " stitches — approximate, from the Craft Yarn Council standard gauge for this weight.";
