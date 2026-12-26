@@ -42,6 +42,14 @@
         "@type": "Answer",
         "text": "Divide the \"yards to buy\" by the yards printed on your skein and round up. Always buy from one dye lot, and keep one spare skein if the yarn is hand-dyed or likely to sell out."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate yarn from my own swatch?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Work a swatch in your blanket stitch, measure it, and weigh it on a kitchen scale. The swatch calculator above turns that weight into yards using your yarn label, works out your personal yards-per-square-inch, and scales it to your blanket size with the same 10% buy allowance. Because it uses your tension and your yarn, it is more accurate than any table."
+      }
     }
   ]
 }
@@ -115,6 +123,28 @@
     <p id="outBreakdown" style="font-size:0.9rem;color:#555;"></p>
   </div>
 
+  <h2>More accurate: calculate from your own swatch</h2>
+  <p>Tables assume standard gauge. Your tension is not standard — nobody's is. Work a swatch in your blanket stitch (at least 4 × 4 inches), measure it, and weigh it on a kitchen scale. This calculator turns that weight into yards using your yarn label, then scales it to the blanket width and length you entered above.</p>
+  <div class="tool-box">
+    <label for="swW">Swatch width (inches)</label>
+    <input type="number" id="swW" value="4" min="1" max="30" step="0.25">
+    <label for="swL">Swatch length (inches)</label>
+    <input type="number" id="swL" value="4" min="1" max="30" step="0.25">
+    <label for="swGrams">Swatch weight (grams)</label>
+    <input type="number" id="swGrams" value="6" min="0.1" max="500" step="0.1">
+    <label for="labelYards">Yards per skein (from your yarn label)</label>
+    <input type="number" id="labelYards" value="190" min="10" max="2000" step="1">
+    <label for="labelGrams">Grams per skein (from your yarn label)</label>
+    <input type="number" id="labelGrams" value="100" min="10" max="1000" step="1">
+    <p><button class="calc-btn" type="button" onclick="calcSwatch()">Calculate from my swatch</button></p>
+  </div>
+  <div class="result" id="swResult">
+    <p class="big" id="swOutYards"></p>
+    <p id="swOutMeters"></p>
+    <p id="swOutSkeins"></p>
+    <p id="swOutBreakdown" style="font-size:0.9rem;color:#555;"></p>
+  </div>
+
   <div class="method">
     <h2 style="border:none;margin-top:0;">How the maths works</h2>
     <p><strong>Formula:</strong> <code>yards to buy = width × length × yards-per-square-inch × weight multiplier × 1.10</code></p>
@@ -145,6 +175,8 @@
   <p>Usually, but it depends on the stitch. Worked in the same yarn at a similar gauge, double crochet uses roughly 25–30% more yarn than stockinette, half double about a third more, and single crochet up to about 60% more. Loose crochet or tight knitting can close that gap — gauge matters as much as craft, which is why the calculator has a separate rate for each stitch.</p>
   <h3>How many skeins should I buy?</h3>
   <p>Divide the "yards to buy" by the yards printed on your skein and round up. Always buy from one dye lot, and keep one spare skein if the yarn is hand-dyed or likely to sell out.</p>
+  <h3>How do I calculate yarn from my own swatch?</h3>
+  <p>Work a swatch in your blanket stitch, measure it, and weigh it on a kitchen scale. The swatch calculator above turns that weight into yards using your yarn label, works out your personal yards-per-square-inch, and scales it to your blanket size with the same 10% buy allowance. Because it uses your tension and your yarn, it is more accurate than any table.</p>
     <section>
       <h2>More free tools</h2>
       <p>Planning a blanket? Check the <a href="crochet-blanket-size-chart.html">crochet blanket size chart</a> for standard sizes, convert your yarn with the <a href="yarn-weight-converter.html">yarn weight converter</a>, or work out stitches for a hat with the <a href="beanie-size-calculator.html">beanie size calculator</a>.</p>
@@ -215,6 +247,25 @@ function calc() {
   document.getElementById("outChain").textContent = label + " " + stitches.toLocaleString("en-US") + " stitches — approximate, from the Craft Yarn Council standard gauge for this weight.";
   document.getElementById("outBreakdown").textContent = "Area " + fmt(area) + " sq in × " + RATES[stitch] + " yd/sq in (" + STITCHNAME[stitch] + ", worsted) × " + MULT[weight] + " (" + weight + ") × 1.10 buffer.";
   document.getElementById("result").classList.add("show");
+}
+function calcSwatch() {
+  var w = parseFloat(document.getElementById("width").value);
+  var l = parseFloat(document.getElementById("length").value);
+  var swW = parseFloat(document.getElementById("swW").value);
+  var swL = parseFloat(document.getElementById("swL").value);
+  var swGrams = parseFloat(document.getElementById("swGrams").value);
+  var labelYards = parseFloat(document.getElementById("labelYards").value);
+  var labelGrams = parseFloat(document.getElementById("labelGrams").value);
+  if (!w || !l || !swW || !swL || !swGrams || !labelYards || !labelGrams) return;
+  var swatchYards = swGrams * (labelYards / labelGrams);
+  var rate = swatchYards / (swW * swL);
+  var base = w * l * rate;
+  var buy = base * 1.10;
+  document.getElementById("swOutYards").textContent = "Buy about " + fmt(buy) + " yards (from your swatch)";
+  document.getElementById("swOutMeters").textContent = "\u2248 " + fmt(buy * 0.9144) + " metres  \u2022  " + fmt(base) + " yards before the 10% buffer";
+  document.getElementById("swOutSkeins").textContent = "Skeins to buy: " + Math.ceil(buy / labelYards) + " (at " + labelYards + " yards per skein)";
+  document.getElementById("swOutBreakdown").textContent = "Your swatch: " + swGrams + " g = " + swatchYards.toFixed(1) + " yards over " + (swW * swL) + " sq in = " + rate.toFixed(3) + " yards per square inch, at your tension. Blanket " + w + " \u00d7 " + l + " in = " + fmt(w * l) + " sq in \u00d7 " + rate.toFixed(3) + " \u00d7 1.10 buffer.";
+  document.getElementById("swResult").classList.add("show");
 }
 calc();
 </script>
